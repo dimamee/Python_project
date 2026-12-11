@@ -28,7 +28,7 @@ Python 3.11+ · pandas · NumPy · DuckDB (SQL) · Matplotlib · Seaborn · SciP
 ```bash
 git clone https://github.com/dimamee/Python_project.git && cd Python_project
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-python -m src.download_data          # скачать данные UCI и ЦБ (~10 МБ, ~3 минуты)
+python -m src.download_data          # скачать данные UCI и ЦБ (~10 МБ, ~7 минут)
 jupyter nbconvert --to notebook --execute --inplace notebooks/01_data_cleaning.ipynb notebooks/02_eda.ipynb notebooks/03_analysis.ipynb
 streamlit run app.py                 # дашборд (необязательно)
 ```
