@@ -1,6 +1,7 @@
 # Project Brief: Credit Card Default Risk and Approval Cut-off
 
-**Repo:** https://github.com/dimamee/Python_project
+**Repo:** https://github.com/dimamee/Python_project  
+**Live dashboard:** https://credit-card-cutoff-uz.streamlit.app
 
 ## What it is
 A banking analytics portfolio project for a Junior Data Analyst role at a bank in Uzbekistan. It answers one business question:
