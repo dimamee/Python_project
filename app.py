@@ -1,9 +1,12 @@
 """One-page dashboard: choose the PD cut-off for keeping a credit-card line open.
 
-Run from the project root (after notebooks/01_data_cleaning.ipynb has created
-data/processed/clients_clean.parquet):
+Run from the project root:
 
     streamlit run app.py
+
+If data/processed/clients_clean.parquet is missing (e.g. on Streamlit Community
+Cloud), the app downloads the UCI file and runs the same cleaning as
+notebooks/01_data_cleaning.ipynb.
 """
 
 from pathlib import Path
@@ -14,6 +17,8 @@ import pandas as pd
 import streamlit as st
 from sklearn.model_selection import StratifiedKFold, cross_val_predict, train_test_split
 
+from src.cleaning import clean
+from src.download_data import download_uci
 from src.metrics import best_cutoff, break_even_pd, client_profit, profit_by_cutoff
 from src.model import TARGET, make_features, make_model
 from src.plots import ACCENT, GREY, MAIN
@@ -23,10 +28,17 @@ PROCESSED = ROOT / "data" / "processed"
 RANDOM_STATE = 42
 
 
+def load_clients() -> pd.DataFrame:
+    path = PROCESSED / "clients_clean.parquet"
+    if path.exists():
+        return pd.read_parquet(path)
+    return clean(download_uci()).reset_index(drop=True)
+
+
 @st.cache_data
 def load_and_score():
     """Same split and model as notebooks/03_analysis.ipynb."""
-    clients = pd.read_parquet(PROCESSED / "clients_clean.parquet")
+    clients = load_clients()
     X, y = make_features(clients), clients[TARGET]
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, stratify=y, random_state=RANDOM_STATE)
     model = make_model(RANDOM_STATE)
